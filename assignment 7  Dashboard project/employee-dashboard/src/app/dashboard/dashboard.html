@@ -1,0 +1,64 @@
+<div class="dashboard-wrapper">
+
+  <header class="dashboard-header">
+    <h1>Employee Dashboard</h1>
+    <p>Assignment 7 – Dashboard Project</p>
+  </header>
+
+  <!-- Dashboard Cards -->
+  <section class="cards-section">
+    <div class="card">
+      <h2>{{ totalEmployees }}</h2>
+      <p>Total Employees</p>
+    </div>
+    <div class="card">
+      <h2>{{ activeEmployees }}</h2>
+      <p>Active Employees</p>
+    </div>
+    <div class="card">
+      <h2>{{ departments }}</h2>
+      <p>Departments</p>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="search-section">
+    <label for="searchInput">Search by Name:</label>
+    <input
+      id="searchInput"
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      placeholder="Type employee name..."
+    />
+  </section>
+
+  <!-- Employee Table -->
+  <section class="table-section">
+    <h3>Employee List</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Salary ($)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of filteredEmployees; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.salary | number }}</td>
+          <td>{{ emp.isActive ? 'Active' : 'Inactive' }}</td>
+        </tr>
+        <tr *ngIf="filteredEmployees.length === 0">
+          <td colspan="5" class="no-result">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

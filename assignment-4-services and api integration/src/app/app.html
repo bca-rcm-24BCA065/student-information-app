@@ -1,0 +1,29 @@
+<h1>User List</h1>
+
+<div class="search-form">
+  <input
+    type="text"
+    [(ngModel)]="searchName"
+    placeholder="Enter name to search"
+  />
+  <button (click)="search()">Submit</button>
+</div>
+
+<p *ngIf="filteredUsers.length === 0">No users found.</p>
+
+<table *ngIf="filteredUsers.length > 0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Website</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of filteredUsers">
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.website }}</td>
+    </tr>
+  </tbody>
+</table>

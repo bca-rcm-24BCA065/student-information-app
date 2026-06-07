@@ -1,0 +1,48 @@
+/* Simple black and white styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: black;
+}
+
+nav {
+  border-bottom: 2px solid black;
+  padding: 10px 20px;
+}
+
+nav h2 {
+  margin-bottom: 8px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+}
+
+nav ul li a:hover {
+  border: 1px solid black;
+}
+
+nav ul li a.active {
+  border-bottom: 2px solid black;
+}
+
+main {
+  padding: 30px 20px;
+}

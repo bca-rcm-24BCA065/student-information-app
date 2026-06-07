@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Student Management System</h1>
+  <p>Assignment 6: CRUD Application</p>
+
+  <a routerLink="/add" class="btn-add">+ Add New Student</a>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.course }}</td>
+        <td>
+          <a [routerLink]="['/edit', student.id]" class="btn-edit">Edit</a>
+          <button (click)="deleteStudent(student.id)" class="btn-delete">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="students.length === 0">
+        <td colspan="5" class="no-data">No students found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

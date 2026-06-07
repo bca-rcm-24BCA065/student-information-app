@@ -1,0 +1,35 @@
+.search-form {
+  margin-bottom: 16px;
+}
+
+.search-form input {
+  padding: 6px;
+  font-size: 14px;
+  border: 1px solid black;
+  margin-right: 8px;
+  width: 200px;
+}
+
+.search-form button {
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid black;
+  background: white;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+h1 {
+  font-family: Arial, sans-serif;
+}
